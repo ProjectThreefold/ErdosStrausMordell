@@ -13,10 +13,10 @@ project:
     shapes cover every remaining class. The headline statement is exactly the
     Formal Conjectures variant Erdos242.erdos_242.variants.mordell.
   authors:
-    - "Leon (Project Threefold)"
+    - "Leon DeNardo"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Leon (Project Threefold)"
+    - "Leon DeNardo"
 
 classification:
   arxiv: ["math.NT"]
