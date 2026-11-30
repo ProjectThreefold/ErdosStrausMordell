@@ -1,17 +1,19 @@
 module
 
-public import PalomarTemplate
+public import ErdosStrausMordell
 
 public section
 
 /-!
 # Proved solution
 
-This module may import the full proof development. Comparator checks that the
-declaration below has exactly the same statement as its counterpart in
-`Challenge.lean` and uses only the permitted axioms.
+The proof development is in `ErdosStrausMordell/Basic.lean`; see its module docstring
+for the method. Comparator checks that the declaration below has exactly the statement
+of its counterpart in `Challenge.lean` and uses only the permitted axioms.
 -/
 
-theorem PalomarTemplate.main_result (n : ℕ) : n + n = 2 * n := by
-  exact add_self_eq_two_mul n
-
+theorem ErdosStrausMordell.erdos_242_variants_mordell (n : ℕ) (hn : 2 < n)
+    (h : n % 840 ∉ ({1, 121, 169, 289, 361, 529} : Finset ℕ)) :
+    ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z :=
+  ErdosStrausMordell.mordell_distinct n hn h

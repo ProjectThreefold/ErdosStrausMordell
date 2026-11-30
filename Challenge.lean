@@ -1,18 +1,26 @@
 module
 
-public import Mathlib.Data.Nat.Basic
+public import Mathlib.Data.Real.Basic
 
 public section
 
 /-!
-# Advertised statement
+# Advertised statement: Erdős–Straus outside Mordell's classes
 
-This is the small, trusted surface a mathematical reader should audit. Prefer
-ordinary Mathlib definitions, document every new definition precisely, and
-state every headline claim here without hiding hypotheses or weakening the
-informal result.
+The Erdős–Straus conjecture (Erdős Problem 242) asserts that for every `n > 2` there are
+natural numbers `1 ≤ x < y < z` with `4/n = 1/x + 1/y + 1/z`. Mordell (*Diophantine
+Equations*, Academic Press, 1969) proved this for every `n` outside the six residue
+classes `1, 121, 169, 289, 361, 529` modulo `840`.
+
+The statement below is exactly the one proposed as `Erdos242.erdos_242.variants.mordell`
+in the Formal Conjectures repository (google-deepmind/formal-conjectures). Division is in
+`ℚ`, with `n, x, y, z` cast from `ℕ`.
 -/
 
-/-- Replace this toy statement and docstring with the result being submitted. -/
-theorem PalomarTemplate.main_result (n : ℕ) : n + n = 2 * n := by
+/-- **Mordell (1969).** For every `n > 2` with `n mod 840 ∉ {1, 121, 169, 289, 361, 529}`
+there are natural numbers `1 ≤ x < y < z` with `4/n = 1/x + 1/y + 1/z`. -/
+theorem ErdosStrausMordell.erdos_242_variants_mordell (n : ℕ) (hn : 2 < n)
+    (h : n % 840 ∉ ({1, 121, 169, 289, 361, 529} : Finset ℕ)) :
+    ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := by
   sorry
