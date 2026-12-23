@@ -1,0 +1,41 @@
+name: Palomar preflight
+
+# Runs Palomar's own verifier and Challenge renderer against this commit, as a
+# predictive check before a registry submission. Advisory only: it has no
+# Palomar state or credentials and is not itself a submission.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/palomar-preflight.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 44e9b92236abf993fa0e97c7d01046bd661a8d61
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  render:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/render-challenge.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 44e9b92236abf993fa0e97c7d01046bd661a8d61
+      challenge_sha256: 2561164d9fd39c55e59f960e73c0d4a5d858b48b6e18bc2d206fd35746186a17
+      request_id: 7072656666c16768742d6d6f7264656c
+      execution_profile: palomar-standard-v1
+      challenge_path: Challenge.lean
+      solution_path: Solution.lean
+      comparator_config_path: comparator.json
+      lakefile_path: lakefile.toml
+      lean_toolchain_path: lean-toolchain
