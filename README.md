@@ -65,7 +65,7 @@ lake build
 ```
 
 This repository follows the [Palomar template](https://github.com/PalomarRegistry/PalomarTemplate)
-and is registered on Palomar as
+and is registered on Palomar, through the form at https://submit.palomar-registry.org/, as
 [PALOMAR-2026-12-24-000089](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000089)
 (24 December 2026).
 
