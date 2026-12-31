@@ -7,7 +7,7 @@ with `4/n = 1/x + 1/y + 1/z`.
 
 - `Challenge.lean` — the advertised statement (one `sorry`), identical to the
   Formal Conjectures variant `Erdos242.erdos_242.variants.mordell`
-  (proposed in google-deepmind/formal-conjectures#8774).
+  (added in google-deepmind/formal-conjectures#8774, merged 22 December 2026).
 - `Solution.lean` — the same declaration, proved.
 - `ErdosStrausMordell/Basic.lean` — the proof development.
 - `comparator.json`, `formalization.yaml` — Palomar metadata.
@@ -24,7 +24,7 @@ three unit fractions with distinct denominators. The conjecture is open. Mordell
 The single compared declaration, `ErdosStrausMordell.erdos_242_variants_mordell`, says exactly this:
 if `n > 2` and `n % 840` is not one of those six residues, then there are natural numbers
 `1 ≤ x < y < z` with `4/n = 1/x + 1/y + 1/z` in `ℚ`. Its statement is character for character the
-variant proposed for the Formal Conjectures file of Erdős Problem 242.
+variant in the Formal Conjectures file of Erdős Problem 242.
 
 **Limitations.** Nothing is claimed about the six exceptional classes, so the conjecture itself is not
 addressed. Mordell's result is often stated for primes; the formal statement covers all `n > 2`
@@ -65,7 +65,8 @@ lake build
 ```
 
 This repository follows the [Palomar template](https://github.com/PalomarRegistry/PalomarTemplate)
-and is intended for submission through the Palomar form at
-https://submit.palomar-registry.org/.
+and is registered on Palomar as
+[PALOMAR-2026-12-24-000089](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000089)
+(24 December 2026).
 
 Licensed under the Apache License 2.0.
